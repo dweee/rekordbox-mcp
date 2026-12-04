@@ -245,8 +245,10 @@ class RekordboxDatabase:
 
                 track = self._content_to_track(content)
                 filtered_tracks.append(track)
+                if len(filtered_tracks) == options.limit:
+                    break
 
-            return filtered_tracks[: options.limit]
+            return filtered_tracks
 
         return await asyncio.to_thread(_inner)
 
