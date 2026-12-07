@@ -22,7 +22,7 @@ jobs:
     permissions:
       contents: write
       actions: write
-    uses: dweee/dave-fork-ci/.github/workflows/archive-packages.yml@f506348a154600abbbc53025c39b14020b014e7d
+    uses: dweee/dave-fork-ci/.github/workflows/archive-packages.yml@8e67901d6a0e8feaaf518a17bcde23bd825c7b88
     with:
       run-id: ${{ format('{0}', github.event.workflow_run.id || inputs.run-id) }}
-      tool-revision: f506348a154600abbbc53025c39b14020b014e7d
+      tool-revision: 8e67901d6a0e8feaaf518a17bcde23bd825c7b88
