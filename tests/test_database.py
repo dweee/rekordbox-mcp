@@ -120,11 +120,14 @@ class TestSearchTracks:
         results = await database.search_tracks(SearchOptions(query="Deleted"))
         assert len(results) == 0
 
-    async def test_search_collects_all_then_limits(self, database):
-        """Limit should apply after collecting all matches, not mid-iteration."""
+    async def test_search_limits_conversion_and_preserves_order(self, database):
         all_results = await database.search_tracks(SearchOptions(limit=1000))
-        limited = await database.search_tracks(SearchOptions(limit=5))
-        assert len(limited) == min(5, len(all_results))
+        with patch.object(
+            database, "_content_to_track", wraps=database._content_to_track
+        ) as convert:
+            limited = await database.search_tracks(SearchOptions(limit=5))
+        assert limited == all_results[:5]
+        assert convert.call_count == len(limited)
 
 
 class TestGetTrackById:
