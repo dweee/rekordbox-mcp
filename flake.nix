@@ -1,7 +1,7 @@
 {
   description = "rekordbox-mcp fork with standalone Nix packaging";
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/cdaea047fcab9e534ffff5011e32872ec500665d";
+    nixpkgs.url = "github:nixos/nixpkgs/08188e72276848880a783b2a36619fe3766f3173";
     
   };
   outputs = { self, nixpkgs, ... }:
